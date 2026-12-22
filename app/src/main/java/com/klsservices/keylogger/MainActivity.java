@@ -83,9 +83,7 @@ public class MainActivity extends AppCompatActivity {
         // Propage immediatement au service s'il tourne deja
         KeyLoggerService svc = KeyLoggerService.getInstance();
         if (svc != null) {
-            svc.prefs = prefs;
-            KeyLoggerService.emailConfigured.set(true);
-            KeyLoggerService.emailConfigStatus = "oui";
+            svc.reloadSettings();
         }
 
         Toast.makeText(this, "Paramètres sauvegardés ✓", Toast.LENGTH_SHORT).show();
