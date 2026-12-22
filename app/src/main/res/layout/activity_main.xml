@@ -81,6 +81,13 @@
             android:text="⏸ Arrêter le KeyLogger"
             android:layout_marginBottom="12dp" />
 
+        <Button
+            android:id="@+id/btn_send_now"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📧 Envoyer un email maintenant"
+            android:layout_marginBottom="12dp" />
+
         <TextView
             android:id="@+id/tv_status"
             android:layout_width="wrap_content"
